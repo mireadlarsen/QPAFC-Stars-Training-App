@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E4279">
+  <title>QPAFC Stars Training</title>
+  <style>
+    :root {
+      --blue: #1E4279;
+      --navy: #102746;
+      --soft: #eef3fb;
+      --line: #d8e1ef;
+      --text: #172033;
+      --muted: #5e6b80;
+      --green: #e8f6ed;
+      --amber: #fff4dd;
+      --red: #fff0f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f7f9fc;
+      color: var(--text);
+      font-size: 16px;
+    }
+    header {
+      background: var(--blue);
+      color: white;
+      padding: 16px 14px 13px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(0,0,0,.16);
+    }
+    h1 { margin: 0; font-size: 20px; line-height: 1.15; }
+    .subtitle { margin-top: 4px; font-size: 13px; opacity: .9; }
+    main { padding: 12px; max-width: 760px; margin: 0 auto; }
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 2px 8px rgba(30,66,121,.06);
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-bottom: 6px;
+    }
+    select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 16px;
+      background: white;
+      color: var(--text);
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+      position: sticky;
+      top: 65px;
+      z-index: 15;
+      background: #f7f9fc;
+      padding: 8px 0;
+    }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 8px;
+      font-size: 14px;
+      font-weight: 800;
+      background: #dfe8f7;
+      color: var(--blue);
+      cursor: pointer;
+    }
+    button.active { background: var(--blue); color: white; }
+    .section-title { margin: 2px 0 8px; color: var(--blue); font-size: 19px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+    .pill {
+      background: var(--soft);
+      color: var(--blue);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .key-message {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--blue);
+      background: var(--soft);
+      padding: 12px;
+      border-radius: 14px;
+      margin-top: 10px;
+    }
+    .drill {
+      border-left: 5px solid var(--blue);
+      padding-left: 12px;
+      margin-bottom: 14px;
+    }
+    .drill h3 { margin: 0 0 6px; font-size: 18px; color: var(--navy); }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 8px; font-weight: 800; }
+    ul { padding-left: 20px; margin: 8px 0; }
+    li { margin: 6px 0; }
+    .box-title { font-weight: 900; margin: 8px 0 4px; color: var(--navy); }
+    .coach-box, .question-box, .red-box {
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 9px;
+    }
+    .coach-box { background: var(--green); }
+    .question-box { background: var(--amber); }
+    .red-box { background: var(--red); }
+    .small { color: var(--muted); font-size: 13px; line-height: 1.4; }
+    .footer-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0 24px;
+    }
+    .footer-nav button { border-radius: 14px; padding: 13px; }
+    .drill-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .drill-nav button { border-radius: 12px; }
+    @media (max-width: 380px) {
+      h1 { font-size: 18px; }
+      button { font-size: 13px; padding: 10px 6px; }
+      main { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>QPAFC Stars Training</h1>
+    <div class="subtitle">Overview · Drills · Discussion</div>
+  </header>
+
+  <main>
+    <div class="card">
+      <label for="planSelect">Select training plan</label>
+      <select id="planSelect"></select>
+    </div>
+
+    <div class="tabs">
+      <button id="tab-overview" onclick="showTab('overview')">Overview</button>
+      <button id="tab-drills" onclick="showTab('drills')">Drills</button>
+      <button id="tab-discussion" onclick="showTab('discussion')">Discussion</button>
+    </div>
+
+    <section id="content"></section>
+
+    <div class="footer-nav">
+      <button onclick="previousTab()">← Back</button>
+      <button onclick="nextTab()">Next →</button>
+    </div>
+  </main>
+
+<script>
+const plans = [{"title": "Session 1 – Team Shape & Compactness", "players": "11 players", "length": "70 minutes", "theme": "Team Shape & Compactness", "keyMessage": "Football is easier when we stay connected.", "why": "This session focuses on reducing gaps between the backline and midfield, helping the team stay compact, support the ball, and press together.", "outcomes": ["Understand the importance of staying connected as a team.", "Improve support around the ball.", "Recognise when the backline can push higher.", "Build confidence in pressing opponents."], "drills": [{"name": "Warm Up – Ball Mastery Circuit", "time": "10 minutes", "area": "Grid area", "setup": ["Every player has a ball.", "Players move around the grid completing ball mastery movements.", "Coach demonstrates one movement at a time."], "instructions": ["Toe taps.", "Inside touches.", "Outside touches.", "Pull backs.", "Cruyff turns.", "Change of direction turns."], "coaching": ["Head up where possible.", "Lots of touches.", "Confidence on the ball.", "Use both feet.", "Keep moving, do not stand still."], "questions": ["Can you keep the ball close?", "Can you look up between touches?", "Can you change direction quickly?"]}, {"name": "Ball Skills – 1v1 Shielding Boxes", "time": "10 minutes", "area": "Small square per pair", "setup": ["Players work in pairs.", "One attacker protects the ball.", "One defender applies pressure.", "Rotate roles regularly."], "instructions": ["Attacker protects the ball for 20 seconds.", "Defender tries to win possession.", "Attacker uses body position to shield.", "Swap roles after each round."], "coaching": ["Body between player and ball.", "Stay strong and balanced.", "Do not panic under pressure.", "Use arms for balance, not pushing.", "Turn away from pressure."], "questions": ["Where should your body be?", "How can you protect the ball?", "When should you turn away?"]}, {"name": "Main Activity 1 – 5v5 + 1 Neutral", "time": "15 minutes", "area": "Small-sided pitch", "setup": ["Two teams of 5.", "One neutral player plays with the team in possession.", "Use mini goals or end zones."], "instructions": ["Neutral always plays with the team in possession.", "Team in possession tries to keep the ball and create a scoring chance.", "Coach freezes play briefly to highlight support and shape.", "Restart quickly."], "coaching": ["Support angles around the ball.", "Can the defender connect to the midfielder?", "Can the midfielder support the striker?", "Keep distances small enough to help.", "Move together when the ball moves."], "questions": ["Could the defender reach the midfielder?", "Could the midfielder support the striker?", "Where is our next passing option?"]}, {"name": "Main Activity 2 – Compact Team Challenge", "time": "15 minutes", "area": "Small-sided pitch", "setup": ["Play a small-sided game.", "Use normal scoring plus bonus points.", "Teams encouraged to move together."], "instructions": ["Normal goal = 1 point.", "Bonus point if entire team is inside attacking half when goal is scored.", "Reward teams for pushing up together.", "Highlight when the backline drops unnecessarily."], "coaching": ["Team moving together.", "Backline stepping up.", "Midfield staying connected.", "Reduce gaps between lines.", "Pressure creates mistakes."], "questions": ["Was the whole team connected?", "Did the backline push up?", "Were there gaps between our lines?"]}, {"name": "Match Game – Conditioned Game", "time": "20 minutes", "area": "Game area", "setup": ["5v5 + keeper if numbers allow.", "Use match-like conditions.", "Coach only stops for major learning moments."], "instructions": ["Bonus goal if team wins possession and scores within 10 seconds.", "Bonus goal if entire team is in attacking half when goal is scored.", "Let the game flow."], "coaching": ["Press together.", "Stay connected.", "Backline communicates Up, Hold and Drop.", "Do not let strikers become disconnected.", "Praise good shape immediately."], "questions": ["Can we win it back quickly?", "Are we connected?", "Who is helping the player on the ball?"]}], "discussion": {"questions": ["Why is football easier when we stay connected?", "What happens when the backline drops too deep?", "How can midfield help the defenders?", "How can strikers stay connected?", "What does pressing together look like?"], "keyLearning": ["The backline controls how much space the opposition gets.", "Support the player on the ball.", "Pressure creates mistakes.", "Move together as a team."], "success": ["Players understand compact shape.", "Backline communicates Up, Hold and Drop.", "Midfield stays close enough to support.", "Players press with confidence.", "Players can explain why gaps make football harder."]}}, {"title": "Session 2 – Move Together", "players": "6 players", "length": "60 minutes", "theme": "Moving Together & Staying Connected", "keyMessage": "When one player moves, we all move.", "why": "This version is rebuilt for six players so the session stays simple, fast and game-like. The focus is moving together, communicating, and staying connected.", "outcomes": ["Understand what staying connected means.", "React to simple communication: UP, HOLD and DROP.", "Move with teammates rather than as individuals.", "Support the player on the ball.", "Understand why gaps between teammates make football harder."], "drills": [{"name": "Warm Up – Communication Passing", "time": "10 minutes", "area": "20m x 20m", "setup": ["3 pairs.", "One ball per pair.", "Players move freely around the area."], "instructions": ["Before every pass players communicate: name, time, turn, or man on.", "After passing, move into a new position.", "Encourage players to look before receiving."], "coaching": ["Firm, accurate passes.", "Good first touch.", "Move after passing.", "Create a new angle.", "Talk early and clearly."], "questions": ["Did your teammate know you wanted the ball?", "When should you communicate?", "What happens if nobody talks?"]}, {"name": "Ball Skills – Gates Passing", "time": "10 minutes", "area": "20m x 20m", "setup": ["6–8 passing gates.", "3 pairs.", "One ball per pair."], "instructions": ["Pass through a gate.", "Move immediately.", "Find another gate and pass again.", "Communication required before every pass."], "coaching": ["First touch into space.", "Receive across the body.", "Scan before receiving.", "Move to support quickly.", "Find space away from congestion."], "questions": ["Could you see your next gate before receiving?", "Did you move after your pass?", "How did communication help?"]}, {"name": "Main Activity – 3v3 Elastic Band Game", "time": "15 minutes", "area": "25m x 20m", "setup": ["3 attackers vs 3 defenders.", "Coach stands behind one team.", "No fixed positions."], "instructions": ["Coach calls UP, HOLD, or DROP.", "The whole team must react together.", "If one player is disconnected, freeze briefly and show the gap.", "Restart quickly so the activity keeps flowing."], "coaching": ["Stay within supporting distance.", "Move as a unit.", "Do not leave teammates isolated.", "Think nearest player, support player, cover player.", "Echo the coach call so everyone reacts."], "questions": ["Were we connected?", "Who was too far away?", "How did moving together help us?"]}, {"name": "Connected Team Game", "time": "10 minutes", "area": "30m x 20m", "setup": ["3v3 to mini goals.", "Normal football rules."], "instructions": ["Normal goal = 1 point.", "Goal with all 3 teammates in the attacking half = 2 points.", "Encourage fast support after every pass."], "coaching": ["Support the ball.", "Stay connected.", "Move with teammates.", "Recognise when to attack together.", "Communicate to direct movement."], "questions": ["Was everyone involved?", "Could we support the ball quicker?", "Were we connected when we scored?"]}, {"name": "Match Game – Connected Football", "time": "10 minutes", "area": "35m x 25m", "setup": ["3v3 match.", "Let the game flow as much as possible."], "instructions": ["Goal = 1 point.", "Goal after the team reacts together to UP, HOLD, or DROP = 2 points.", "Coach only stops for major shape issues or strong learning moments."], "coaching": ["Play simple.", "Good first touch.", "Support quickly.", "Recover together.", "Stay connected when attacking and defending.", "Let players solve problems themselves."], "questions": ["Are we connected?", "Where is the support?", "Can we move together quicker?"]}], "discussion": {"questions": ["What does UP mean?", "What does HOLD mean?", "What does DROP mean?", "What happens when one player moves?", "Why is football easier when we stay connected?", "Was it easier or harder to stay connected with only six players?"], "keyLearning": ["When one player moves, we all move.", "The closest player supports, the next player covers.", "Connected teams make better decisions."], "success": ["Players communicate without reminders.", "Players stay within support distance.", "No one is left isolated.", "Players move together automatically.", "Girls can explain why connected teams play better football."]}}];
+let currentPlan = Number(localStorage.getItem("qpa_current_plan") || 0);
+let currentTab = localStorage.getItem("qpa_current_tab") || "overview";
+let currentDrill = Number(localStorage.getItem("qpa_current_drill") || 0);
+const tabs = ["overview", "drills", "discussion"];
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, s => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[s]));
+}
+
+function list(items) {
+  return `<ul>${items.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
+}
+
+function init() {
+  const select = document.getElementById("planSelect");
+  plans.forEach((plan, index) => {
+    const opt = document.createElement("option");
+    opt.value = index;
+    opt.textContent = plan.title;
+    select.appendChild(opt);
+  });
+  if (currentPlan >= plans.length) currentPlan = 0;
+  select.value = currentPlan;
+  select.addEventListener("change", e => {
+    currentPlan = Number(e.target.value);
+    currentDrill = 0;
+    saveState();
+    showTab("overview");
+  });
+  showTab(currentTab);
+}
+
+function saveState() {
+  localStorage.setItem("qpa_current_plan", currentPlan);
+  localStorage.setItem("qpa_current_tab", currentTab);
+  localStorage.setItem("qpa_current_drill", currentDrill);
+}
+
+function showTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll(".tabs button").forEach(btn => btn.classList.remove("active"));
+  document.getElementById("tab-" + tab).classList.add("active");
+  if (tab === "overview") renderOverview();
+  if (tab === "drills") renderDrills();
+  if (tab === "discussion") renderDiscussion();
+  saveState();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderOverview() {
+  const p = plans[currentPlan];
+  document.getElementById("content").innerHTML = `
+    <div class="card">
+      <h2 class="section-title">${escapeHtml(p.title)}</h2>
+      <div class="pill-row">
+        <span class="pill">${escapeHtml(p.players)}</span>
+        <span class="pill">${escapeHtml(p.length)}</span>
+        <span class="pill">${escapeHtml(p.theme)}</span>
+      </div>
+      <div class="key-message">${escapeHtml(p.keyMessage)}</div>
+      <p class="small">${escapeHtml(p.why || "")}</p>
+    </div>
+    <div class="card">
+      <h2 class="section-title">Learning Outcomes</h2>
+      ${list(p.outcomes)}
+    </div>
+    <div class="card">
+      <h2 class="section-title">Session Flow</h2>
+      <ul>${p.drills.map((d, i) => `<li><strong>${escapeHtml(d.time)}</strong> — ${escapeHtml(d.name)}</li>`).join("")}</ul>
+    </div>
+  `;
+}
+
+function renderDrills() {
+  const p = plans[currentPlan];
+  if (currentDrill >= p.drills.length) currentDrill = 0;
+  const d = p.drills[currentDrill];
+  document.getElementById("content").innerHTML = `
+    <div class="card">
+      <h2 class="section-title">Drills</h2>
+      <p class="small">Drill ${currentDrill + 1} of ${p.drills.length}. Use the arrows to flick through during training.</p>
+      <div class="drill-nav">
+        <button onclick="previousDrill()">← Previous Drill</button>
+        <button onclick="nextDrill()">Next Drill →</button>
+      </div>
+    </div>
+    <div class="card drill">
+      <h3>${escapeHtml(d.name)}</h3>
+      <div class="meta">${escapeHtml(d.time)} · ${escapeHtml(d.area)}</div>
+      <div class="box-title">Setup</div>
+      ${list(d.setup)}
+      <div class="box-title">Instructions</div>
+      ${list(d.instructions)}
+      <div class="coach-box">
+        <div class="box-title">Coaching Points</div>
+        ${list(d.coaching)}
+      </div>
+      <div class="question-box">
+        <div class="box-title">Questions</div>
+        ${list(d.questions)}
+      </div>
+    </div>
+  `;
+  saveState();
+}
+
+function renderDiscussion() {
+  const p = plans[currentPlan];
+  const d = p.discussion;
+  document.getElementById("content").innerHTML = `
+    <div class="card">
+      <h2 class="section-title">Post-Training Discussion</h2>
+      <div class="box-title">Ask the Players</div>
+      ${list(d.questions)}
+    </div>
+    <div class="card">
+      <h2 class="section-title">Key Learning</h2>
+      <ul>${d.keyLearning.map(x => `<li><strong>${escapeHtml(x)}</strong></li>`).join("")}</ul>
+    </div>
+    <div class="card">
+      <h2 class="section-title">Success Looks Like</h2>
+      ${list(d.success)}
+    </div>
+  `;
+}
+
+function nextDrill() {
+  const p = plans[currentPlan];
+  currentDrill = (currentDrill + 1) % p.drills.length;
+  renderDrills();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function previousDrill() {
+  const p = plans[currentPlan];
+  currentDrill = (currentDrill - 1 + p.drills.length) % p.drills.length;
+  renderDrills();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function nextTab() {
+  const i = tabs.indexOf(currentTab);
+  showTab(tabs[(i + 1) % tabs.length]);
+}
+
+function previousTab() {
+  const i = tabs.indexOf(currentTab);
+  showTab(tabs[(i - 1 + tabs.length) % tabs.length]);
+}
+
+init();
+</script>
+</body>
+</html>
